@@ -10,12 +10,12 @@ Big events are abstractions over people making choices with the information and 
 2. **The event arrives** as a rule, a price, a demand. State it precisely.
 3. **What they could do about it.** Their options explain their behaviour better than labels such as "conservative" or "backward".
 4. **Change seats once.** Let the same event be seen by someone on the other side (the official with a quota, the landlord, the minister in the capital). Many "why did it fail" questions are answered in the gap between two seats, where each person acts sensibly and the total goes wrong.
-5. **Step back** to the larger cause, and only now name it.
+5. **Step back** to the larger cause, and only now name it. Check that the person's story is really an instance of that cause, and not just from the same period.
 6. **A figure**: where this year sits on the line, or who was pressing on whom.
 
 Humanities topics come with a crowd of proper names: laws, offices, factions, movements. Name the one this slice is about. For the rest, say what they did ("each household was assigned a share") and leave the label for later.
 
-For one slice, one mechanism is enough. Large events have several causes. Say so, teach one, and offer the others.
+For one slice, one mechanism is enough. Large events have several causes. Say so, teach one, and offer the others. Don't let the one you picked sound like *the* cause: say whether it is the mainstream explanation, one strand among several, or an older view that historians now question. If the question contains a doubtful premise (that something "fell", "failed" or "was caused by"), correct it in half a sentence.
 
 ## Being vivid without making things up
 
@@ -42,9 +42,7 @@ For philosophy and literature the "what actually happened" layer is the argument
 
 ## Worked example: "Why did England's handloom weavers fall into poverty?"
 
-> Picture a weaver in Bolton, in the north of England, in 1805. Call him Tom; he's invented, but his situation isn't. The loom is in his own house. He starts when he likes, and a good week brings in about 25 shillings, enough for meat on the table. His neighbours notice, and learn to weave too.
->
-> Ten years later he's at the same loom, making the same cloth, and the merchant pays him roughly 14 shillings. By about 1830 it's nearer 6. You probably already have an answer in mind: the machines took his job. Look at when things happened (all figures approximate):
+> Picture a weaver in Bolton, in the north of England, in 1805. Call him Tom; he's invented, but his situation isn't. A good week at his own loom brings in about 25 shillings. Twenty-five years later, the same work brings nearer 6. The machines took his living, you might think. Look at the dates (all figures approximate):
 >
 > ```
 > year                  1805        1815        1830
@@ -56,14 +54,14 @@ For philosophy and literature the "what actually happened" layer is the argument
 >                        before most machines exist
 > ```
 >
-> Pay fell hard while steam looms were still rare. So something else was already pulling it down. Go and stand where the merchant stands. Outside his door on Saturday there is Tom, and there are Tom's neighbours, and farmhands who learned the trade in a few weeks, and soldiers coming home from the war, all with cloth to sell. If Tom refuses a low price, the next person in line won't. The merchant doesn't have to be cruel. He only has to keep paying what the next person will accept.
+> Pay had nearly halved while steam looms were still rare, so something else was already pulling it down. Stand where the merchant stands. Outside his door are Tom, his neighbours, and farmhands who learned to weave in weeks, all with cloth to sell. If Tom refuses a low price, the next person in line won't.
 >
-> Tom does the sensible thing and weaves longer hours to make up the money. So does everybody else. Now there is more cloth, and the price drops again. Historians call this an **overcrowded trade**: easy to enter, and hard to leave once you own the loom. The machines arrived afterwards and finished off people who were already down.
+> Historians describe an **overcrowded trade**. Later, the machines finished off people who were already down.
 >
-> One Tom can't stand for everyone. Weavers of fancy cloth held out longer, and historians still argue over how much weight to give the machines, the war and trade policy.
+> That is one strand of it. Historians still argue over how much weight to give the machines, the wars and trade policy, and weavers of fancy cloth held out longer.
 >
-> A question for you: suppose all the weavers in Bolton had agreed to work fewer hours. What might have happened to the price, and what would have tempted Tom's neighbour to break the agreement?
+> **Quick check:** if every weaver in Bolton had agreed to refuse low prices, what would have tempted Tom's neighbour to break the agreement?
 >
 > We could go next to what the weavers asked Parliament for, or stay with Tom.
 
-Why it works: the learner's first guess is invited, and then the timeline tests it. The second seat (the merchant) supplies the mechanism without needing a villain.
+Why it works: the learner's first guess is invited, and then the timeline tests it. The second seat (the merchant) supplies the mechanism without needing a villain. The answer is offered as one strand, because that is what it is.

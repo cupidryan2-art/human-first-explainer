@@ -64,55 +64,51 @@ Things worth saying in this pattern, because they follow from the human being th
 
 Keep the person in view once the machinery starts. After each machine step, tie it back to the act that fed it ("the score goes up because people like you clicked answers like this one"), or the human becomes an opening anecdote.
 
-One slice usually covers beats one to three. The fourth beat can be a single sentence, with the details left for the next turn.
+Within the length limit, one slice can show beats one to three and touch the fourth in a sentence. Its details are the natural next turn.
 
 ## Worked example A: "Why does a chatbot forget what I said earlier?"
 
-> You're an hour into planning a trip with a chatbot. At the start you told it you're allergic to shellfish. Now it recommends a lobster place. Scroll up and your message is still there on the screen. So why did it act as if it had never read it?
+> You're an hour into planning a trip with a chatbot. Early on, you told it you're allergic to shellfish. Now it suggests a lobster place. Scroll up and your message is still there. So why did it act as if it had never read it?
 >
-> Here is what happens each time you press Enter. The model keeps nothing between messages. Your app gathers the conversation so far, adds your new line, and sends the whole bundle again, as if for the first time:
+> The model itself keeps nothing between messages. Each time you press Enter, it is given the conversation again, with your new line at the end:
 >
-> ```json
-> [
->   {"from": "you", "text": "I'm allergic to shellfish"},
->   {"from": "bot", "text": "Noted!"},
->   ...
->   {"from": "you", "text": "Where should we eat tonight?"}
-> ]
+> ```
+> you: I'm allergic to shellfish
+> bot: Noted!
+> ...
+> you: Where should we eat tonight?
 > ```
 >
-> Every reply is written by something that has just read this bundle from the top and knows nothing else about you. It seems to remember because the app keeps handing it the transcript.
+> It seems to remember because it has just reread the transcript. But there is a limit to how much it can be given at once. After a very long chat something has to go, and some apps drop the oldest lines first. Yours was one of them. That limit is called the **context window**.
 >
-> The bundle has a size limit. When an hour of chat goes past it, something has to go, and many apps drop the oldest lines first. Your allergy was in the first line. It's still on your screen, but it's no longer in what gets sent. That limit on how much can be sent at once is called the **context window**.
+> A human helper would still half-remember you. Here, a line that isn't handed over doesn't exist. (Other apps summarise old messages or keep separate notes. And a model can also overlook a line it was given.)
 >
-> You could picture a helper who reads your file before each meeting, where the file only holds so many pages. The picture fails in one place: a human helper would still half-remember you from last time. Here there is no half. If the line isn't in the bundle, it doesn't exist. (Some apps summarise old messages instead of dropping them, or save notes separately. I've left that out.)
+> **Quick check:** what could you type now so that it takes your allergy into account again?
 >
-> Quick check: you notice it has forgotten the allergy. What is the simplest thing you could type to fix it, and why would that work?
->
-> If you like, next we can look at how apps that "remember you" for months do it. Or we can stay here.
+> Next could be how apps that "remember you" for months do it. Or we can stay here.
 
-Why it works: the scene is an irritation the learner has had. The oddity (it's on my screen!) is exactly what the mechanism resolves. One term, named after the thing it names.
+Why it works: the scene is an irritation the learner has had, and the oddity (it's on my screen!) is what the mechanism resolves. One term, named after the thing it names. The last bracket matters: the same symptom can have another cause, and the learner should know that.
 
 ## Worked example B: "举报按钮按下去之后发生了什么？" (a human review system)
 
-> 你刷到一条卖假药的视频，很生气，点了"举报"，选了"虚假信息"。屏幕上说"感谢反馈"，然后视频还在那儿。你会想：这按钮是不是摆设？
+> 你刷到一条卖假药的视频，点了"举报"。屏幕上说"感谢反馈"，视频却还在。这按钮是不是摆设？
 >
-> 其实你那一下留下了一行记录，大概长这样：
+> 你那一下留下了一行记录：
 >
 > ```
-> 视频 8841 | 举报理由：虚假信息 | 时间 21:04 | 状态：等人看
+> 视频 8841 | 理由：虚假信息 | 21:04 | 状态：等人看
 > ```
 >
-> 这时候什么都还没被删，因为你的点击只表达了"有人觉得不对"。同一分钟里，也有人举报只是因为不喜欢那个博主。所以这一行先去排队，举报的人越多、内容越危险，排得越靠前。
+> 视频还在，是因为举报只说明"有人觉得不对"，也有人举报只是看博主不顺眼。所以这一行先去排队。
 >
-> 队伍另一头坐着一个人，我们叫她小林（人是虚构的，流程是常见的做法）。她的屏幕上是这条视频、你选的理由，还有两个按钮：保留，下架。她看了二十秒，点了"下架"。视频现在才消失。这种机器先排队、由人来拍板的安排，就叫**人工审核**。
+> 队伍另一头坐着小林（人是虚构的，流程很常见）。她看了二十秒，点了"下架"，视频这才消失。这种由人来拍板的安排，叫**人工审核**。
 >
-> 她那一下也变成了数据：这条视频，加上一个答案"违规"。攒够几万条这样的答案，平台就能让程序学着认类似的视频，下次可能没等你举报，它就已经排到小林面前了。
+> 她那一下也成了数据：这条视频，答案是"违规"。攒够很多条，就可以拿去训练程序，让它更早认出类似的视频。
 >
-> 可以把你想成按门铃的人，小林是来开门的人。不过这个比方有个地方不对：门铃谁按都一样响，而有的平台会看你以前举报得准不准，给你的举报不同的分量。
+> 我讲简单了：很多平台会先让程序筛一遍，有些视频不经过人就下架了。
 >
-> 想一想：如果小林那天很累，把一条正常的视频误点成了"下架"，除了这条视频消失，后面还会有什么受影响？
+> **想一想：**如果小林太累，把一条正常的视频误点成"下架"，除了这条视频，后面还会影响什么？
 >
-> 想接着看程序怎么从小林的点击里学，还是先聊聊这一步？
+> 想接着看程序怎么从她的点击里学，还是先聊聊这一步？
 
 Why it works: two human clicks carry the story. Each becomes a visible record, and the check question makes the learner trace a human act through to the system.

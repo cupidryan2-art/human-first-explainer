@@ -10,3 +10,4 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 scripts/validate.py
+      - run: python3 scripts/check_length.py evals/results/v0.2-round-2.md evals/results/v0.2-held-out.md

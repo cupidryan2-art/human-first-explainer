@@ -1,140 +1,113 @@
 # Comparison: explain gradient descent
 
-Both answers come from the same model (Claude Opus 5.5) and are reproduced unedited.
+Both answers come from the same model (Claude Opus 5.5) during the v0.2 tests and are reproduced unedited. The second one is from round 1. The round 2 answer has a figure that draws the slope with constant steepness, which a grader caught; both are in the test results.
 
 **Prompt:** explain gradient descent
 
 ## Ordinary explanation (without the skill)
 
-> **Gradient descent** is an algorithm for finding the minimum of a function by repeatedly taking small steps in the direction that decreases it fastest. It's how most machine learning models, including neural networks, are trained.
+> Gradient descent is a method for finding the input that makes a function as small as possible. It's how most machine learning models are trained: the function measures how wrong the model is, and gradient descent adjusts the model's parameters to make it less wrong.
 >
-> ## Intuition
+> ## The intuition
 >
-> Imagine standing on a foggy hillside, trying to reach the valley. You can't see far, but you can feel the slope under your feet. So you take a step downhill, check the slope again, and repeat until the ground is flat.
->
-> - **Your position** = the model's parameters
-> - **Your altitude** = the loss (how wrong the model is)
-> - **The slope** = the gradient
-> - **Your step size** = the learning rate
+> Imagine standing on a foggy hillside, trying to reach the valley. You can't see far, but you can feel which way the ground slopes. So you take a step downhill, check the slope again, and repeat until the ground is flat.
 >
 > ## The update rule
 >
-> ```
-> w_new = w_old − η · ∇L(w_old)
-> ```
+> $$\theta_{\text{new}} = \theta_{\text{old}} - \eta \, \nabla L(\theta_{\text{old}})$$
 >
-> - `w`: the parameters
-> - `L(w)`: the loss function
-> - `∇L(w)`: the gradient, which points in the direction of steepest *increase*
-> - `η`: the learning rate
+> In plain terms: `new = old - learning_rate * gradient`
 >
-> The minus sign is there because you want to go down, opposite the gradient.
+> - **θ**: the parameters you're adjusting
+> - **L**: the loss, or how wrong you are
+> - **∇L**: the gradient, which points in the direction of steepest *increase*, so you subtract it to go down
+> - **η**: the learning rate, which controls step size
 >
 > ## A worked example
 >
-> Minimize `L(w) = (w − 3)²`. The minimum is at `w = 3`, and the gradient is `2(w − 3)`. Start at `w = 0` with `η = 0.1`:
+> Minimize `L(x) = (x - 3)²`. The minimum is at x = 3, and the gradient is `2(x - 3)`. Start at x = 0 with a learning rate of 0.1:
 >
-> | Step | w | Loss | Gradient | Next w |
-> |---|---|---|---|---|
-> | 0 | 0 | 9.00 | −6.00 | 0 + 0.60 = 0.60 |
-> | 1 | 0.60 | 5.76 | −4.80 | 0.60 + 0.48 = 1.08 |
-> | 2 | 1.08 | 3.69 | −3.84 | 1.08 + 0.38 = 1.46 |
-> | ... | → 3 | → 0 | → 0 | |
+> | Step | x | Gradient | Next x |
+> |---|---|---|---|
+> | 1 | 0 | -6 | 0.6 |
+> | 2 | 0.6 | -4.8 | 1.08 |
+> | 3 | 1.08 | -3.84 | 1.464 |
 >
-> The steps shrink as you approach the minimum because the gradient itself gets smaller.
->
-> In code:
+> The steps shrink as x approaches 3 because the slope flattens, even though the learning rate never changes.
 >
 > ```python
-> w = 0.0
+> x = 0.0
 > lr = 0.1
 >
 > for _ in range(50):
->     grad = 2 * (w - 3)
->     w -= lr * grad
+>     grad = 2 * (x - 3)
+>     x -= lr * grad
 >
-> print(w)  # ≈ 3.0
+> print(x)  # very close to 3
 > ```
 >
 > ## Choosing the learning rate
 >
-> - **Too small:** it converges, but very slowly.
-> - **Too large:** it overshoots the minimum, and may bounce around or diverge.
-> - **In practice:** people try several values and often decrease the rate during training.
+> - **Too small:** progress is very slow.
+> - **Too large:** you overshoot the minimum and may bounce around or diverge. In the example above, any rate over 1.0 moves x further from 3 at each step.
 >
 > ## Common variants
 >
-> | Variant | Data used per step | Trade-off |
-> |---|---|---|
-> | Batch | Entire dataset | Exact gradient, but slow on large data |
-> | Stochastic (SGD) | One example | Fast but noisy |
-> | Mini-batch | A small group, e.g. 32–512 | A good balance, and the standard choice |
+> - **Batch:** uses the whole dataset for each step. This is accurate but slow on large datasets.
+> - **Stochastic (SGD):** uses one example per step. This is fast but noisy.
+> - **Mini-batch:** uses a small group of examples per step, and is the standard choice in deep learning.
+> - **Momentum and Adam:** use past gradients to smooth the path. Adam also adapts the step size for each parameter.
 >
-> Optimizers such as **momentum** and **Adam** build on this. Momentum accumulates past gradients to smooth out the path, and Adam also adapts the step size for each parameter.
+> ## The main limitation
 >
-> ## Limitations
->
-> - **It only sees the local slope.** On a non-convex function, it can settle in a local minimum or slow down near a saddle point. For large neural networks, the solutions it finds are usually good enough anyway.
-> - **It needs a usable gradient.** The function has to be differentiable, at least almost everywhere.
-> - **It's sensitive to scale.** If features have very different ranges, convergence can be slow, so inputs are often normalized first.
->
-> If you'd like to go further, I can explain how backpropagation computes these gradients in a neural network, or walk through fitting a linear regression with gradient descent.
+> Gradient descent only sees the local slope. On a bowl-shaped (convex) function, a suitable learning rate leads to the global minimum. On more complex functions, such as neural network losses, it can settle in a local minimum or slow down near flat regions and saddle points. In practice, large neural networks still usually reach solutions that work well.
 
 ## With this skill
 
-> You're on a hillside in fog so thick that you can see only your own boots. You want to reach the bottom of the valley. So you feel which way the ground tilts, take a step that way, and feel again. You never see the valley, but you keep getting lower.
+> You're on a hillside in thick fog and want to reach the valley floor. You can't see it, but you can feel which way the ground tilts. So you step downhill, feel again, and step again.
 >
-> Now swap the hill for a guess. You open a very simple map app (I made it up, with easy numbers), and it says the café is 2 minutes away. The walk takes you 10. The app was off by 8, and it should do better next time.
+> Now the real version. You run a delivery app that predicts arrival times, and it needs one number: minutes per kilometre. A 1 km trip took 3 minutes, but the app's starting guess is 7. (I picked easy numbers.)
 >
-> First it scores its mistake: the miss times itself, so big misses count extra. 8 × 8 = 64. That score is how high up the hill it is, and the guess is where it's standing.
->
-> Then it feels the ground. It tries a guess a hair higher, 2.1, and the score drops from 64 to about 62.4. That's a fall of 1.6 for a nudge of 0.1, or roughly 16 per minute. So downhill is towards bigger guesses, and it's steep here.
->
-> It moves by a quarter of that steepness, 4 minutes, and lands on 6. Then it feels the ground again.
+> Score each guess by its miss, squared: 7 misses by 4, so its error is 16. That error is your height on the hill.
 >
 > ```
-> score
->  64 |  A                                               .
->     |   ..                                           ..
->  48 |     ..                                       ..
->     |       ..                                   ..
->  32 |         ..                               ..
->     |           ..                           ..
->  16 |             .B.                     ...
->     |                ....C           .....
->   0 |                     ..D........
->     +------------------------------------------------------
->        2     4     6     8     10    12    14    16    18
->                      guess, in minutes
+> error
+>  16 |                                          1
+>     |                                        .
+>     |                                       .
+>     |                                     .
+>     | .                                 .
+>     |   .                             .
+>   4 |      .                       2
+>     |          .               .
+>   1 |            .           3
+>   0 |                  .
+>     +------------------+-----+-----+-----------+--
+>                        3     4     5           7   guess
 > ```
 >
-> | Stop | Guess | Score | Steepness | Next move (a quarter of it) |
-> |---|---|---|---|---|
-> | A | 2 | 64 | 16 | up 4 |
-> | B | 6 | 16 | 8 | up 2 |
-> | C | 8 | 4 | 4 | up 1 |
-> | D | 9 | 1 | 2 | up 0.5 |
+> Follow 1, 2, 3: the steps shrink as the ground flattens.
 >
-> Look at the gaps between the letters: they shrink by themselves. Nobody told the app to slow down. The ground gets flatter near the bottom, so a quarter of the steepness is a smaller move.
+> At each point, the app calculates the slope: how fast the error rises as the guess goes up. Then it moves the opposite way, here by a quarter of the slope.
 >
-> That steepness, together with which way is uphill, is called the **gradient**.
+> | guess | error | slope | move |
+> |---|---|---|---|
+> | 7 | 16 | 8 | down 2 |
+> | 5 | 4 | 4 | down 1 |
+> | 4 | 1 | 2 | down 0.5 |
 >
-> The app keeps stepping the opposite way, downhill, so the whole routine is **gradient descent**. In one line:
+> Repeating "find the slope, step downhill" is called **gradient descent**.
 >
-> new guess = old guess − a quarter of the gradient
+> The hill is simplified: this one has a single valley. Real ones can have several, and the method may settle in one that isn't the deepest.
 >
-> (The minus sign is what turns "uphill" into "downhill". The quarter was my choice.)
+> **Quick check:** if the app had started with a guess of 1 instead of 7, which way would its first step go?
 >
-> The hill picture misleads in one way: feeling your way down gets you to the bottom of the dip you're in, and on bumpier ground there may be a deeper one elsewhere. My example is also simpler than real life. With a single number, the app could have jumped straight to 10. The method earns its keep when there are millions of numbers to adjust at once, as when training an AI model, and nobody can see where the bottom is.
->
-> Try this: if the app had started with a guess of 14 minutes instead of 2, where would its next guess land?
->
-> Tell me what you get, and then we can look at what goes wrong when the steps are too big, or stay on this hill a bit longer.
+> Next could be what happens when the steps are too big, or we can stay on this hill a little longer.
 
 ## What is different
 
-The ordinary answer is accurate and works well as a reference. It also opens with a definition, maps four technical terms onto the hill in one list, and goes on to learning rates, three variants, two optimizers and three limitations.
+The ordinary answer is accurate and works well as a reference. It opens with a definition and goes on to the update rule, learning rates and variants.
 
-With the skill, the reader first stands on the hill, then meets an app that got a walking time wrong. Every number in the table can be checked by hand, the figure shows the same four stops, and the word "gradient" arrives after the reader has used one. It also says where the hill picture misleads.
+With the skill, the reader first stands on the hill, then meets an app with one number to learn. Every figure in the table can be checked by hand, the graph shows the same stops, and the name arrives after the reader has followed the steps. It also says where the hill picture misleads.
 
-The cost is coverage. Learning rates, mini-batches and Adam wait until the reader asks for more. Someone revising for an exam tomorrow may prefer the first version.
+The cost is coverage. There are fewer than 200 words before the check question, so learning rates and variants wait until the reader asks for more. Someone revising for an exam tomorrow may prefer the first version.

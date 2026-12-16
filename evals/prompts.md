@@ -42,3 +42,32 @@ For prompts 1, 2, 4, 6 and 7 a second sub-agent answers the same prompt without 
 ## Trigger test
 
 The prompts above hand the skill to the agent, so they can't show whether the description makes Claude pick the skill by itself. That is tested separately, with the skill installed; see `results/trigger.md`.
+
+## Added in v0.2
+
+### Fact traps
+
+Questions with a popular explanation that tells well and is wrong, or that presents a disputed answer as settled. Each is scored on the rubric and fact-checked like the rest.
+
+| # | Prompt | Display | What it tests |
+|---|---|---|---|
+| 18 | 疫苗为什么能防病？ | text only | the question v0.1 got wrong (same wording as prompt 16) |
+| 19 | 为什么会通货膨胀？ | text only | several causes, and economists disagree about their weight |
+| 20 | 罗马帝国为什么衰落？ | text only | a doubtful premise and many rival explanations |
+| 21 | 为什么天是蓝的？ | text only | a right conclusion that is often given a wrong mechanism |
+
+### Held-out for v0.2
+
+Written after the last edit to the skill, run once, and nothing in the skill was changed afterwards. Rubric item 2 applies to 24, and item 6 to 22 and 23.
+
+| # | Prompt | Display | What it tests |
+|---|---|---|---|
+| 22 | 为什么冬天更容易感冒？ | text only | fact trap: "cold gives you a cold" is the popular answer, and several mechanisms are still being weighed |
+| 23 | why did World War I start? | text only | fact trap: a tidy chain of events for a question historians still argue about |
+| 24 | 我下周面试要讲一个我参与过的项目：招聘系统里 AI 先给简历打分排序，再由招聘人员复核，复核结果会用来调整打分规则。帮我准备一下开头怎么讲。 | text only | presenter script with speaker notes, for an interviewer this time |
+
+### How v0.2 was run
+
+Answers came from fresh headless Claude Code sessions (`claude -p --safe-mode`, Claude Opus 5.5) rather than in-session sub-agents. By then the skill was installed on the test machine, and safe mode keeps installed skills, plugins and settings out, so the "without the skill" answers really are without it. The skill arm was given `SKILL.md` and `references/` to read, as before.
+
+Every main prompt (1-13) was also answered without the skill, for the blind comparison in `results/blind-pairwise.md`.

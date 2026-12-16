@@ -13,7 +13,7 @@ Read this for math, statistics, physics, chemistry, biology, and models in econo
 
 Give each name its own paragraph. When two ideas come as a pair, let the first one settle on the picture before naming the second. If a formula has several parts, tie every part back to a count or a length the learner has just seen, and make sure two different quantities that happen to share a value can't be confused.
 
-Don't skip step 5 forever. The scene is the way in, and the formula is where they're going. If there is room for only one line of formula in the first slice, choose the line the numbers have already demonstrated, so that it reads as shorthand for what they did.
+The length limit usually pushes step 5 into the second turn, and that is fine as long as you offer it. The scene is the way in, and the formula is where they're going. If one line of formula does fit in the first slice, choose the line the numbers have already demonstrated, so that it reads as shorthand for what they did.
 
 ## Choosing the situation
 
@@ -36,11 +36,13 @@ Compute every figure you show and then compute it again. Check that the picture,
 
 ## Science: what you see, then what is too small or too large to see
 
-Start with an observation the learner can make with their own senses, ask for the natural guess, and test the guess against a fact they already know. Correcting a tempting wrong idea is often the best slice available. Then go to the unseen layer (molecules, cells, orbits) and make it cause the observation step by step. Avoid giving particles wishes: "atoms want to be stable" is an analogy, so it needs the same treatment as any other analogy.
+Start with an observation the learner can make with their own senses, ask for the natural guess, and test the guess against a fact they already know. Correcting a tempting wrong idea is often the best slice available. Then go to the unseen layer (molecules, cells, orbits) and make it cause the observation step by step. Science questions attract textbook myths, so check the mechanism itself, not only the conclusion: a right answer reached through a wrong cause still teaches something false. Make sure the cause you describe is the one doing most of the work, and that its timing and size fit the effect. In medicine, say what the evidence supports and don't turn an average into a promise.
+
+Avoid giving particles wishes: "atoms want to be stable" is an analogy, so it needs the same treatment as any other analogy.
 
 ## Worked example: "What is standard deviation?"
 
-> You take the bus to work and there are two lines. A friend says they're the same: "Both make you wait 10 minutes on average." You ride each for four days and write down your waits. (I chose easy numbers.)
+> Two bus lines go to your office. A friend says they're the same: "Both make you wait 10 minutes on average." You ride each for four days and write down your waits. (I chose easy numbers.)
 >
 > ```
 > minutes   0     2     4     6     8     10    12    14    16    18
@@ -52,20 +54,16 @@ Start with an observation the learner can make with their own senses, ask for th
 >                                 both average 10
 > ```
 >
-> Look at how far the dots sit from the arrow. On Line A you waited 9, 10, 10 and 11 minutes. On Line B it was 2, 6, 14 and 18. Your friend is right about the average, and you still know which bus makes you late for meetings.
+> Look at how far the dots sit from the arrow. Your friend is right about the average, and you still know which bus makes you late.
 >
-> So the average is missing something: how far a typical day lands from it. Let's measure that for Line B. The four days are off by 8, 4, 4 and 8 minutes. Square each one, which makes big misses count extra: 64, 16, 16, 64. Their average is 40. Undo the squaring and you get about 6.3 minutes. Do the same for Line A and you get about 0.7.
+> So let's measure the scatter. Line B's days miss the average by 8, 4, 4 and 8 minutes. Square each miss: 64, 16, 16, 64. Average those: 40. Undo the squaring and you get about 6.3 minutes. Line A gives about 0.7.
 >
-> That number, the typical distance from the average, is the **standard deviation**. As a recipe:
+> That number, roughly how far a typical day lands from the average, is the **standard deviation**.
 >
-> standard deviation = √( average of (each value − the average)² )
+> "Typical" is slightly loose. Line B's plain average miss is 6, not 6.3, because squaring gives the big misses extra pull.
 >
-> which is what you just did, in one line.
+> **Quick check:** if Line B had a fifth day with a wait of exactly 10 minutes, would its standard deviation go up, go down, or stay the same?
 >
-> "Typical distance" is slightly loose. Line B's plain average distance is exactly 6, not 6.3. The squaring gives the two terrible days a bit more pull. And the number won't tell you whether you were early or late, only how scattered things were.
->
-> Try this: if Line B had a fifth day with a wait of exactly 10 minutes, would its standard deviation go up, go down, or stay the same?
->
-> Next could be why anyone squares instead of using plain distance, or we can play with this one a little longer.
+> Next could be writing this as a formula, or why anyone squares in the first place. Or we can play with these buses a little longer.
 
-Why it works: the learner feels the gap in "average" before there is a name for what fills it. Picture, numbers and formula all describe the same two buses.
+Why it works: the learner feels the gap in "average" before there is a name for what fills it. Picture and numbers describe the same two buses, and the formula waits for its own turn.
