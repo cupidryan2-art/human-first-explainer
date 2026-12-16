@@ -1,0 +1,90 @@
+[
+  {
+    "query": "什么是 AI agent？我完全不懂技术",
+    "should_trigger": true
+  },
+  {
+    "query": "RLHF 是怎么从人的偏好里学习的？",
+    "should_trigger": true
+  },
+  {
+    "query": "帮我理解一下特征值和特征向量，上课没听懂",
+    "should_trigger": true
+  },
+  {
+    "query": "王安石变法为什么失败？",
+    "should_trigger": true
+  },
+  {
+    "query": "explain gradient descent",
+    "should_trigger": true
+  },
+  {
+    "query": "ELI5: how does public key encryption work",
+    "should_trigger": true
+  },
+  {
+    "query": "teach me what a p-value actually means, I keep getting it wrong",
+    "should_trigger": true
+  },
+  {
+    "query": "我下周要给运营同事讲我们的 RAG 客服项目，帮我准备一下怎么讲",
+    "should_trigger": true
+  },
+  {
+    "query": "罗马共和国为什么会垮掉",
+    "should_trigger": true
+  },
+  {
+    "query": "why is the sky blue?",
+    "should_trigger": true
+  },
+  {
+    "query": "康德的绝对命令到底是什么意思",
+    "should_trigger": true
+  },
+  {
+    "query": "帮我写个快排",
+    "should_trigger": false
+  },
+  {
+    "query": "write a python function that computes eigenvalues with numpy",
+    "should_trigger": false
+  },
+  {
+    "query": "这段代码报 IndexError 怎么修：for i in range(len(a)+1): print(a[i])",
+    "should_trigger": false
+  },
+  {
+    "query": "git 怎么撤销上一次 commit 但保留改动？给我命令就行",
+    "should_trigger": false
+  },
+  {
+    "query": "把这句话翻译成英文：梯度下降是一种优化算法",
+    "should_trigger": false
+  },
+  {
+    "query": "what's the default port for postgres",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我润色一下这句话：我们的项目使用了机器学习来提升客服效率",
+    "should_trigger": false
+  },
+  {
+    "query": "光速是多少米每秒？",
+    "should_trigger": false
+  },
+  {
+    "query": "王安石变法是哪一年开始的？",
+    "should_trigger": false
+  },
+  {
+    "query": "为什么我的 docker 容器一启动就退出？日志是 exec format error",
+    "should_trigger": false
+  },
+  {
+    "query": "explain 这条 SQL 为什么慢，然后直接帮我改：select * from orders where date(created_at)='2024-01-01'",
+    "should_trigger": false
+  }
+]

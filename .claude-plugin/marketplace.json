@@ -1,0 +1,15 @@
+{
+  "name": "human-first-explainer",
+  "description": "A skill that teaches by starting from a person and a moment, then the mechanism",
+  "owner": { "name": "cupidryan2-art" },
+  "plugins": [
+    {
+      "name": "human-first-explainer",
+      "description": "Explains concepts starting from a person and a lived moment, then the real mechanism, one small step at a time",
+      "version": "0.1.0",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/human-first-explainer"]
+    }
+  ]
+}
